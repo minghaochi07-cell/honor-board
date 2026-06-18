@@ -1,0 +1,15 @@
+{
+  "name": "honor-board",
+  "version": "1.0.0",
+  "description": "欣芝妍荣誉激励看板系统",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["honor", "board", "sales"],
+  "author": "",
+  "license": "ISC"
+}

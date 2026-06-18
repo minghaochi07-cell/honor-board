@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 欣芝妍荣誉激励看板</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-container">
+    <header class="admin-header">
+      <h1>⚙️ 后台管理系统</h1>
+      <a href="/" class="back-btn">← 返回看板</a>
+    </header>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="employees">员工管理</button>
+      <button class="admin-tab" data-tab="monthly">月度记录</button>
+      <button class="admin-tab" data-tab="quarterly">季度记录</button>
+    </div>
+
+    <!-- 员工管理 -->
+    <div class="admin-panel" id="employees-panel">
+      <div class="panel-header">
+        <h2>员工列表</h2>
+        <button class="add-btn" id="show-add-employee">+ 添加员工</button>
+      </div>
+      
+      <!-- 添加员工表单 -->
+      <div class="form-card hidden" id="add-employee-form">
+        <h3>添加新员工</h3>
+        <form id="employee-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>姓名 *</label>
+              <input type="text" name="name" required>
+            </div>
+            <div class="form-group">
+              <label>分部 *</label>
+              <select name="department" required>
+                <option value="">请选择</option>
+                <option value="元岗分部">元岗分部</option>
+                <option value="车陂分部">车陂分部</option>
+                <option value="肇庆分部">肇庆分部</option>
+                <option value="佛山分部">佛山分部</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>照片</label>
+            <input type="file" name="photo" accept="image/*">
+            <img id="photo-preview" class="photo-preview hidden" alt="预览">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="submit-btn">保存</button>
+            <button type="button" class="cancel-btn" id="cancel-add-employee">取消</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 员工列表 -->
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>照片</th>
+              <th>姓名</th>
+              <th>分部</th>
+              <th>添加时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="employees-table">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 月度记录管理 -->
+    <div class="admin-panel hidden" id="monthly-panel">
+      <div class="panel-header">
+        <h2>月度获奖记录</h2>
+        <button class="add-btn" id="show-add-monthly">+ 添加记录</button>
+      </div>
+
+      <!-- 添加月度记录表单 -->
+      <div class="form-card hidden" id="add-monthly-form">
+        <h3>添加月度获奖记录</h3>
+        <form id="monthly-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>员工 *</label>
+              <select name="employee_id" id="monthly-employee-select" required>
+                <option value="">请选择员工</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>奖项类型 *</label>
+              <select name="award_type" required>
+                <option value="">请选择</option>
+                <option value="月度销售冠军">月度销售冠军</option>
+                <option value="月度销售亚军">月度销售亚军</option>
+                <option value="月度销售季军">月度销售季军</option>
+                <option value="月度销售第4-10名">月度销售第4-10名</option>
+                <option value="月度服务之星奖">月度服务之星奖</option>
+                <option value="月度闪耀新星奖">月度闪耀新星奖</option>
+                <option value="月度天道酬勤奖">月度天道酬勤奖</option>
+                <option value="月度杰出导师奖">月度杰出导师奖</option>
+                <option value="月度王者之师奖">月度王者之师奖</option>
+                <option value="月度无敌战神奖">月度无敌战神奖</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>年份 *</label>
+              <input type="number" name="year" id="monthly-year-input" required>
+            </div>
+            <div class="form-group">
+              <label>月份 *</label>
+              <select name="month" required>
+                <option value="1">1月</option>
+                <option value="2">2月</option>
+                <option value="3">3月</option>
+                <option value="4">4月</option>
+                <option value="5">5月</option>
+                <option value="6">6月</option>
+                <option value="7">7月</option>
+                <option value="8">8月</option>
+                <option value="9">9月</option>
+                <option value="10">10月</option>
+                <option value="11">11月</option>
+                <option value="12">12月</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>业绩金额</label>
+            <input type="number" name="sales_amount" step="0.01" placeholder="可选">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="submit-btn">保存</button>
+            <button type="button" class="cancel-btn" id="cancel-add-monthly">取消</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 筛选 -->
+      <div class="filter-row">
+        <select id="monthly-filter-dept">
+          <option value="">全部分部</option>
+          <option value="元岗分部">元岗分部</option>
+          <option value="车陂分部">车陂分部</option>
+          <option value="肇庆分部">肇庆分部</option>
+          <option value="佛山分部">佛山分部</option>
+        </select>
+        <input type="number" id="monthly-filter-year" placeholder="年份">
+        <select id="monthly-filter-month">
+          <option value="">全部月份</option>
+          <option value="1">1月</option>
+          <option value="2">2月</option>
+          <option value="3">3月</option>
+          <option value="4">4月</option>
+          <option value="5">5月</option>
+          <option value="6">6月</option>
+          <option value="7">7月</option>
+          <option value="8">8月</option>
+          <option value="9">9月</option>
+          <option value="10">10月</option>
+          <option value="11">11月</option>
+          <option value="12">12月</option>
+        </select>
+        <button class="filter-btn" id="monthly-filter-btn">筛选</button>
+      </div>
+
+      <!-- 记录列表 -->
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>照片</th>
+              <th>姓名</th>
+              <th>分部</th>
+              <th>年月</th>
+              <th>奖项</th>
+              <th>业绩</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="monthly-table">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 季度记录管理 -->
+    <div class="admin-panel hidden" id="quarterly-panel">
+      <div class="panel-header">
+        <h2>季度获奖记录</h2>
+        <button class="add-btn" id="show-add-quarterly">+ 添加记录</button>
+      </div>
+
+      <!-- 添加季度记录表单 -->
+      <div class="form-card hidden" id="add-quarterly-form">
+        <h3>添加季度获奖记录</h3>
+        <form id="quarterly-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>员工 *</label>
+              <select name="employee_id" id="quarterly-employee-select" required>
+                <option value="">请选择员工</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>奖项类型 *</label>
+              <select name="award_type" required>
+                <option value="">请选择</option>
+                <option value="季度销售冠军">季度销售冠军</option>
+                <option value="季度销售亚军">季度销售亚军</option>
+                <option value="季度销售季军">季度销售季军</option>
+                <option value="季度业绩第4-10名">季度业绩第4-10名</option>
+                <option value="季度王牌团队奖">季度王牌团队奖</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>年份 *</label>
+              <input type="number" name="year" id="quarterly-year-input" required>
+            </div>
+            <div class="form-group">
+              <label>季度 *</label>
+              <select name="quarter" required>
+                <option value="Q1">第一季度</option>
+                <option value="Q2">第二季度</option>
+                <option value="Q3">第三季度</option>
+                <option value="Q4">第四季度</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>业绩金额</label>
+            <input type="number" name="sales_amount" step="0.01" placeholder="可选">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="submit-btn">保存</button>
+            <button type="button" class="cancel-btn" id="cancel-add-quarterly">取消</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 筛选 -->
+      <div class="filter-row">
+        <select id="quarterly-filter-dept">
+          <option value="">全部分部</option>
+          <option value="元岗分部">元岗分部</option>
+          <option value="车陂分部">车陂分部</option>
+          <option value="肇庆分部">肇庆分部</option>
+          <option value="佛山分部">佛山分部</option>
+        </select>
+        <input type="number" id="quarterly-filter-year" placeholder="年份">
+        <select id="quarterly-filter-quarter">
+          <option value="">全部季度</option>
+          <option value="Q1">第一季度</option>
+          <option value="Q2">第二季度</option>
+          <option value="Q3">第三季度</option>
+          <option value="Q4">第四季度</option>
+        </select>
+        <button class="filter-btn" id="quarterly-filter-btn">筛选</button>
+      </div>
+
+      <!-- 记录列表 -->
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>照片</th>
+              <th>姓名</th>
+              <th>分部</th>
+              <th>时间</th>
+              <th>奖项</th>
+              <th>业绩</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="quarterly-table">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
